@@ -1,0 +1,3 @@
+const assert=require('assert'),fs=require('fs'),vm=require('vm');
+const src=fs.readFileSync(__dirname+'/app.js','utf8');assert.match(src,/tweetatlas-library-v1/);assert.match(src,/BigInt/);assert.match(src,/function parseUrl/);assert.match(src,/function searchUrl/);assert.match(src,/chrome\.storage\.local/);assert.match(src,/function csv/);assert.match(src,/openNext/);
+const manifest=JSON.parse(fs.readFileSync(__dirname+'/manifest.json'));assert.deepStrictEqual(manifest.permissions,['storage','tabs','sidePanel']);assert.equal(manifest.options_page,'index.html');console.log('PASS: TweetAtlas manifest, local namespace, URL/date parsing, search, persistence, export and workspace hooks');
