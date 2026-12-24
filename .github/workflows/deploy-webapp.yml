@@ -25,3 +25,5 @@ jobs:
           path: webapp
       - id: deployment
         uses: actions/deploy-pages@v4
+
+# Pages enabled for public TweetAtlas deployment
